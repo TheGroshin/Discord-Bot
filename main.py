@@ -2,6 +2,7 @@ import discord
 from discord.ext import commands
 import os
 from dotenv import load_dotenv
+from discord.ui import View
 
 load_dotenv()
 
@@ -10,6 +11,14 @@ TOKEN = os.getenv('DISCORD_TOKEN')
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
+
+class PersistentView(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+
+    @discord.ui.button(label="Click", custom_id="unique:id", style=discord.ButtonStyle.green)
+    async def button_callback(self, interaction, button):
+        await interaction.response.send_message("Still working!")
 
 bot = commands.Bot(command_prefix='!', intents=intents)
 
@@ -24,6 +33,7 @@ async def on_ready():
                 print(f'Loaded cog: {cog}')
     except Exception as e:
         print(f'Error loading cogs: {e}')
+    bot.add_view(PersistentView())
 
 # Bot commands list
 @bot.command()
@@ -39,6 +49,7 @@ async def commands_list(ctx):
 @bot.command()
 @commands.has_permissions(administrator=True)
 async def shutdown(ctx):
+    await ctx.message.delete()
     await ctx.send('Shutting down...')
     await bot.close()
 
@@ -46,6 +57,7 @@ async def shutdown(ctx):
 @bot.command()
 @commands.has_permissions(administrator=True)
 async def reload(ctx, extension):
+    await ctx.message.delete()
     try:
         await bot.reload_extension(f'cogs.{extension}')
         await ctx.send(f'Reloaded cog: {extension}')
