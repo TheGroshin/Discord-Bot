@@ -55,6 +55,57 @@ class PreorderCommands(commands.Cog):
 
                    :point_right: Follow the link to pre-order now: {link}
                    ''')
+        
+    # Dragon Ball preorder announcement command
+    @commands.command()
+    @commands.has_role(1464816337267200112)
+    async def preorder_dragonball(self, ctx, link: str):
+        await ctx.message.delete()
+        await ctx.send(f'''
+                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   
+                   Dragon Ball Collectors it's time :eyes:
+
+                   :man_mage: Secure your packs early
+                   :package: Limited availability - First come, first served
+                   :boom: Don't miss out on release day hype
+
+                   :point_right: Follow the link to pre-order now: {link}
+                   ''')
+
+    # Union Arena preorder announcement command
+    @commands.command()
+    @commands.has_role(1464816337267200112)
+    async def preorder_unionarena(self, ctx, link: str):
+        await ctx.message.delete()
+        await ctx.send(f'''
+                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   
+                   Union Arena Collectors it's time :eyes:
+
+                   :man_mage: Secure your packs early
+                   :package: Limited availability - First come, first served
+                   :boom: Don't miss out on release day hype
+
+                   :point_right: Follow the link to pre-order now: {link}
+                   ''')
+        
+    # Sports cards preorder announcement command
+    @commands.command()
+    @commands.has_role(1464816337267200112)
+    async def preorder_sports(self, ctx, link: str):
+        await ctx.message.delete()
+        await ctx.send(f'''
+                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   
+                   Sports Cards Collectors it's time :eyes:
+
+                   :man_mage: Secure your packs early
+                   :package: Limited availability - First come, first served
+                   :boom: Don't miss out on release day hype
+
+                   :point_right: Follow the link to pre-order now: {link}
+                   ''')
 
 async def setup(bot):
     await bot.add_cog(PreorderCommands(bot))

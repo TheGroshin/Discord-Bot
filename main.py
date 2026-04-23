@@ -9,7 +9,7 @@ TOKEN = os.getenv('DISCORD_TOKEN')
 
 intents = discord.Intents.default()
 intents.message_content = True
-intents.message_content = True
+intents.members = True
 
 bot = commands.Bot(command_prefix='!', intents=intents)
 
@@ -31,7 +31,8 @@ async def on_ready():
 async def commands_list(ctx):
     await ctx.message.delete()
     await ctx.send('''Available commands: !ping, !checkrole, !round1, !round2, !round3, !round4, !round5,
-    '!preorder_mtg "link", !preorder_pokemon "link", !preorder_onepiece "link"
+                    '!preorder_mtg "link", !preorder_pokemon "link", !preorder_onepiece "link", 
+                   !preorder_dragonball "link", !preorder_unionarena "link", preorder_sports "link"
                    ''')
 
 # Bot shutdown command
