@@ -5,15 +5,15 @@ class PreorderCommands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 
-    # MTG preorder announcement command
+    # Pokemon preorder announcement command
     @commands.command()
     @commands.has_role(1464816337267200112)
-    async def preorder_mtg(self, ctx, link: str):
+    async def preorder_pokemon(self, ctx, link: str):
         await ctx.message.delete()
         await ctx.send(f'''
-                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   <@&1496662957554270250> :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
                    
-                   Magic Players it's time :eyes:
+                   Pokemon Trainers it's time :eyes:
 
                    :man_mage: Secure your packs early
                    :package: Limited availability - First come, first served
@@ -21,16 +21,16 @@ class PreorderCommands(commands.Cog):
 
                    :point_right: Follow the link to pre-order now: {link}
                    ''')
-
-    # Pokemon preorder announcement command
+        
+    # MTG preorder announcement command
     @commands.command()
     @commands.has_role(1464816337267200112)
-    async def preorder_pokemon(self, ctx, link: str):
+    async def preorder_mtg(self, ctx, link: str):
         await ctx.message.delete()
         await ctx.send(f'''
-                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   <@&1496665473767706758> :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
                    
-                   Pokemon Trainers it's time :eyes:
+                   Magic Players it's time :eyes:
 
                    :man_mage: Secure your packs early
                    :package: Limited availability - First come, first served
@@ -45,7 +45,7 @@ class PreorderCommands(commands.Cog):
     async def preorder_onepiece(self, ctx, link: str):
         await ctx.message.delete()
         await ctx.send(f'''
-                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   <@&1496665887103778927> :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
                    
                    One Piece Collectors it's time :eyes:
 
@@ -62,7 +62,7 @@ class PreorderCommands(commands.Cog):
     async def preorder_dragonball(self, ctx, link: str):
         await ctx.message.delete()
         await ctx.send(f'''
-                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   <@&1496666609731899453> :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
                    
                    Dragon Ball Collectors it's time :eyes:
 
@@ -79,7 +79,7 @@ class PreorderCommands(commands.Cog):
     async def preorder_unionarena(self, ctx, link: str):
         await ctx.message.delete()
         await ctx.send(f'''
-                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   <@&1496666914326581519> :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
                    
                    Union Arena Collectors it's time :eyes:
 
@@ -96,7 +96,7 @@ class PreorderCommands(commands.Cog):
     async def preorder_sports(self, ctx, link: str):
         await ctx.message.delete()
         await ctx.send(f'''
-                   @everyone :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   <@&1496667331349188801> :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
                    
                    Sports Cards Collectors it's time :eyes:
 
