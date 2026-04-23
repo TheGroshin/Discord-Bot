@@ -11,6 +11,7 @@ TOKEN = os.getenv('DISCORD_TOKEN')
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
+intents.presences = True
 
 class PersistentView(discord.ui.View):
     def __init__(self):
@@ -63,5 +64,15 @@ async def reload(ctx, extension):
         await ctx.send(f'Reloaded cog: {extension}')
     except Exception as e:
         await ctx.send(f'Error reloading cog: {e}')
+
+# Bot unload extensions command
+@bot.command()
+@commands.has_permissions(administrator=True)
+async def unload(ctx, extension):
+    try:
+        await bot.unload_extension(f'cogs.{extension}')
+        await ctx.send(f'Successfully unloaded: {extension}')
+    except Exception as e:
+        await ctx.send(f'Error unloading {extension}: {e}')
 
 bot.run(TOKEN)
