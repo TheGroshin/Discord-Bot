@@ -6,17 +6,17 @@ class RoleButton(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=None) # Set timeout to None for persistence
 
-    @discord.ui.button(label="Get Member Role", style=discord.ButtonStyle.green, custom_id="role_button:member")
-    async def assign_role(self, interaction: discord.Interaction, button: discord.ui.Button):
-        role_id = 1487133233777869004 # Replace with your actual Role ID
-        role = interaction.guild.get_role(role_id)
+    @discord.ui.button(label="Get Member Roles", style=discord.ButtonStyle.green, custom_id="role_button")
+    async def assign_roles(self, interaction: discord.Interaction, button: discord.ui.Button):
+        role_ids = 1487133233777869004 # Replace with your actual Role ID
+        roles = [interaction.guild.get_role(rid) for rid in role_ids if interaction.guild.get_role(rid)]
 
-        if role in interaction.user.roles:
-            await interaction.user.remove_roles(role)
-            await interaction.response.send_message(f"Removed from {role.name}!", ephemeral=True)
+        if roles:
+            # Assigning multiple roles at once
+            await interaction.user.add_roles(*roles) 
+            await interaction.response.send_message(f"Assigned {len(roles)} roles!", ephemeral=True)
         else:
-            await interaction.user.add_roles(role)
-            await interaction.response.send_message(f"Assigned to {role.name}!", ephemeral=True)
+            await interaction.response.send_message("Roles not found.", ephemeral=True)
 
 # 2. Define the Cog
 class RoleCog(commands.Cog):
@@ -32,7 +32,7 @@ class RoleCog(commands.Cog):
     @commands.has_permissions(manage_roles=True)
     async def send_role_msg(self, ctx):
         """Sends the message with the role button"""
-        await ctx.send("Click the button below to get your role!", view=RoleButton())
+        await ctx.send("Click the buttons below to get your roles!", view=RoleButton())
 
 # 3. Setup function for loading the Cog
 async def setup(bot):
