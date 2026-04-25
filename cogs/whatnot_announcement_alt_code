@@ -1,0 +1,36 @@
+import discord
+from discord.ext import commands, tasks
+import aiohttp
+from bs4 import BeautifulSoup
+
+class WhatnotTracker(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+        self.username = ["thedugoutspring", "godofdespairtcg"] # Change to target seller
+        self.url = f"https://whatnot.com/user/{self.username}"
+        self.is_live = False
+        self.check_live.start() # Start background task
+
+    @tasks.loop(minutes=5) # Check every 5 minutes
+    async def check_live(self):
+        async with aiohttp.ClientSession() as session:
+            async with session.get(self.url) as response:
+                html = await response.text()
+                soup = BeautifulSoup(html, 'html.parser')
+                
+                # Scraping logic: Look for live indicator (example only)
+                live_indicator = soup.find('div', class_='live-indicator-class')
+                
+                if live_indicator and not self.is_live:
+                    self.is_live = True
+                    channel = self.bot.get_channel(1496950817620492529)
+                    await channel.send(f"{self.username} is live on Whatnot! {self.url}")
+                elif not live_indicator:
+                    self.is_live = False
+
+    @check_live.before_loop
+    async def before_check(self):
+        await self.bot.wait_until_ready()
+
+async def setup(bot):
+    await bot.add_cog(WhatnotTracker(bot))

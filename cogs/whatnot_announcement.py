@@ -1,40 +1,70 @@
 import discord
 from discord.ext import commands, tasks
-import aiohttp # Install with: pip install aiohttp
+import requests
+from bs4 import BeautifulSoup
 
-class WhatnotAnnouncer(commands.Cog):
+class DugOutWhatnotTracker(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        self.whatnot_url = ["https://www.whatnot.com/user/thedugoutspring", "https://www.whatnot.com/user/godofdespairtcg"]
-        self.channel_id = 1496950817620492529  # Replace with your channel ID
+        self.seller_url = "https://www.whatnot.com/user/thedugoutspring"
         self.is_live = False
-        self.check_whatnot.start()  # Start the background task
+        self.channel_id = 1496950817620492529  # Replace with your Discord Channel ID
+        self.check_whatnot.start()
 
     def cog_unload(self):
-        self.check_whatnot.cancel()  # Stop task if cog is unloaded
+        self.check_whatnot.cancel()
 
-    @tasks.loop(minutes=5)  # Check every 5 minutes
+    @tasks.loop(minutes=5) # Adjust frequency as needed
     async def check_whatnot(self):
-        # 1. Fetch the webpage content to see if it's live
-        async with aiohttp.ClientSession() as session:
-            async with session.get(self.whatnot_url) as r:
-                if r.status == 200:
-                    text = await r.text()
-                    # 2. Add logic to check if 'live' is in the text
-                    # This depends on how Whatnot structures their HTML
-                    if "isLive" in text or "live" in text.lower():
-                        if not self.is_live:
-                            channel = self.bot.get_channel(self.channel_id)
-                            if channel:
-                                await channel.send(f"🔴 **Whatnot Show is LIVE!** 🔴\n{self.whatnot_url}")
-                            self.is_live = True
-                    else:
-                        self.is_live = False
+        try:
+            headers = {"User-Agent": "Mozilla/5.0"}
+            response = requests.get(self.seller_url, headers=headers)
+            soup = BeautifulSoup(response.text, 'html.parser')
 
-    @check_whatnot.before_loop
-    async def before_check(self):
-        await self.bot.wait_until_ready()
+            # Look for specific "Live" indicators in the HTML
+            # Note: Whatnot's classes change; inspect the page for the 'Live' badge text
+            live_indicator = soup.find(string="LIVE") 
 
-def setup(bot):
-    bot.add_cog(WhatnotAnnouncer(bot))
+            if live_indicator and not self.is_live:
+                self.is_live = True
+                channel = self.bot.get_channel(self.channel_id)
+                await channel.send(f"🚨 **The Dugout** is now LIVE on Whatnot! {self.seller_url}")
+            elif not live_indicator:
+                self.is_live = False
+        except Exception as e:
+            print(f"Scraping error: {e}")
 
+class TravWhatnotTracker(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+        self.seller_url = "https://www.whatnot.com/user/godofdespairtcg"
+        self.is_live = False
+        self.channel_id = 1496950817620492529  # Replace with your Discord Channel ID
+        self.check_whatnot.start()
+
+    def cog_unload(self):
+        self.check_whatnot.cancel()
+
+    @tasks.loop(minutes=5) # Adjust frequency as needed
+    async def check_whatnot(self):
+        try:
+            headers = {"User-Agent": "Mozilla/5.0"}
+            response = requests.get(self.seller_url, headers=headers)
+            soup = BeautifulSoup(response.text, 'html.parser')
+
+            # Look for specific "Live" indicators in the HTML
+            # Note: Whatnot's classes change; inspect the page for the 'Live' badge text
+            live_indicator = soup.find(string="LIVE") 
+
+            if live_indicator and not self.is_live:
+                self.is_live = True
+                channel = self.bot.get_channel(self.channel_id)
+                await channel.send(f"🚨 **God of Despair TCG** is now LIVE on Whatnot! {self.seller_url}")
+            elif not live_indicator:
+                self.is_live = False
+        except Exception as e:
+            print(f"Scraping error: {e}")
+
+async def setup(bot):
+    await bot.add_cog(DugOutWhatnotTracker(bot))
+    await bot.add_cog(TravWhatnotTracker(bot))
