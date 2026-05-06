@@ -93,6 +93,18 @@ class CollectorRoleButtons(ui.View):
         else:
             await interaction.user.add_roles(role)
             await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
+    
+    @ui.button(label="Riftbound", style=discord.ButtonStyle.success, custom_id="riftbound_collector")
+    async def riftbound_collector(self, interaction: discord.Interaction, button: ui.Button):
+        role_id = 1501614047311691927  # Replace with actual Role ID
+        role = interaction.guild.get_role(role_id)
+        
+        if role in interaction.user.roles:
+            await interaction.user.remove_roles(role)
+            await interaction.response.send_message(f"Removed from {role.name}", ephemeral=True)
+        else:
+            await interaction.user.add_roles(role)
+            await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
 
 # 2. Define the Cog
 class RoleCog(commands.Cog):

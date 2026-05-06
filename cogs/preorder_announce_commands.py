@@ -106,6 +106,23 @@ class PreorderCommands(commands.Cog):
 
                    :point_right: Follow the link to pre-order now: {link}
                    ''')
+        
+    # Riftbound preorder announcement command
+    @commands.command()
+    @commands.has_role(1464816337267200112)
+    async def preorder_riftbound(self, ctx, link: str):
+        await ctx.message.delete()
+        await ctx.send(f'''
+                   <@&1501614047311691927> :rotating_light: NEW SET PRE-ORDERS ARE LIVE! :rotating_light:
+                   
+                   Riftbound Collectors it's time :eyes:
+
+                   :man_mage: Secure your packs early
+                   :package: Limited availability - First come, first served
+                   :boom: Don't miss out on release day hype
+
+                   :point_right: Follow the link to pre-order now: {link}
+                   ''')
 
 async def setup(bot):
     await bot.add_cog(PreorderCommands(bot))
