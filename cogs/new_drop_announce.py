@@ -1,7 +1,7 @@
 import discord
 from discord.ext import commands
 
-class NewDropsCommands(commands.Cogs):
+class NewDropsCommands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 

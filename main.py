@@ -45,7 +45,7 @@ async def commands_list(ctx):
                     Preorders ['!preorder_mtg "link", !preorder_pokemon "link", !preorder_onepiece "link", 
                     !preorder_dragonball "link", !preorder_unionarena "link", !preorder_sports "link", !preorder_riftbound] 
                     Role Assignment [!send_competitor_role_msg, !send_collector_role_msg]
-                    !weekly_schedule
+                    !send_schedule
                     New Drops [!pokemon_drop, !mtg_drop, !onepiece_drop, !dragonball_drop, !unionarena_drop, !sports_drop, !riftbound_drop]
                    ''')
 
