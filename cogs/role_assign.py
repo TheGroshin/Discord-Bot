@@ -83,7 +83,7 @@ class CollectorRoleButtons(ui.View):
             await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
 
     @ui.button(label="Sports Cards", style=discord.ButtonStyle.danger, custom_id="sports_cards_collector")
-    async def union_arena_collector(self, interaction: discord.Interaction, button: ui.Button):
+    async def sports_collector(self, interaction: discord.Interaction, button: ui.Button):
         role_id = 1496667331349188801  # Replace with actual Role ID
         role = interaction.guild.get_role(role_id)
         
