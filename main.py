@@ -41,12 +41,12 @@ async def on_ready():
 @commands.has_role(1464816337267200112)
 async def commands_list(ctx):
     await ctx.message.delete()
-    await ctx.send('''Available commands: !checkrole, Limitless [!round1, !round2, !round3, !round4, !round5],
-                    Preorders ['!preorder_mtg "link", !preorder_pokemon "link", !preorder_onepiece "link", 
-                    !preorder_dragonball "link", !preorder_unionarena "link", !preorder_sports "link", !preorder_riftbound] 
-                    Role Assignment [!send_competitor_role_msg, !send_collector_role_msg]
-                    !send_schedule
-                    New Drops [!pokemon_drop, !mtg_drop, !onepiece_drop, !dragonball_drop, !unionarena_drop, !sports_drop, !riftbound_drop]
+    await ctx.send('''Available commands: 
+                !checkrole, !send_schedule, !echo, !echo_link "link" "msg to add to clickable area"
+                Limitless [!round1, !round2, !round3, !round4, !round5],
+                Preorders [!preorder_mtg "link", !preorder_pokemon "link", !preorder_onepiece "link", !preorder_dragonball "link", !preorder_unionarena "link", !preorder_sports "link", !preorder_riftbound] 
+                Role Assignment [!send_competitor_role_msg, !send_collector_role_msg]
+                New Drops [!pokemon_drop, !mtg_drop, !onepiece_drop, !dragonball_drop, !unionarena_drop, !sports_drop, !riftbound_drop]
                    ''')
 
 # Bot shutdown command
