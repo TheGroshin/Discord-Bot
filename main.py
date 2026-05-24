@@ -3,6 +3,7 @@ from discord.ext import commands
 import os
 from dotenv import load_dotenv
 from discord.ui import View
+import traceback
 
 load_dotenv()
 
@@ -77,5 +78,26 @@ async def unload(ctx, extension):
         await ctx.send(f'Successfully unloaded: {extension}')
     except Exception as e:
         await ctx.send(f'Error unloading {extension}: {e}')
+
+# Bot error message
+@bot.event
+async def on_command_error(ctx, error):
+    # The ID of the user you want to message
+    DEVELOPER_ID = 123118024877146113
+    
+    # Fetch the user object
+    user = await bot.fetch_user(DEVELOPER_ID)
+    
+    # Format the error message
+    error_message = f"An error occurred in command: `{ctx.command}`\n```py\n{error}\n```"
+    
+    # Send the DM
+    try:
+        await user.send(error_message)
+    except discord.Forbidden:
+        print("Could not send DM to developer (DMs are closed).")
+    
+    # Still print the error to your console for local debugging
+    raise error
 
 bot.run(TOKEN)
