@@ -8,19 +8,12 @@ import traceback
 load_dotenv()
 
 TOKEN = os.getenv('DISCORD_TOKEN')
+DEVELOPER_ID = 123118024877146113
 
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
 intents.presences = True
-
-class PersistentView(discord.ui.View):
-    def __init__(self):
-        super().__init__(timeout=None)
-
-    @discord.ui.button(label="Click", custom_id="unique:id", style=discord.ButtonStyle.green)
-    async def button_callback(self, interaction, button):
-        await interaction.response.send_message("Still working!")
 
 bot = commands.Bot(command_prefix='!', intents=intents)
 
@@ -35,7 +28,16 @@ async def on_ready():
                 print(f'Loaded cog: {cog}')
     except Exception as e:
         print(f'Error loading cogs: {e}')
-    bot.add_view(PersistentView())
+
+    try:
+        # Fetch the user by their ID
+        user = await bot.fetch_user(DEVELOPER_ID)
+        
+        # Send the DM
+        await user.send("I have successfully rebooted and am now online! Please resend all needed button messages!")
+        print("Reboot message sent successfully.")
+    except discord.HTTPException as e:
+        print(f"Failed to send DM: {e}")
 
 # Bot commands list
 @bot.command()
@@ -82,9 +84,7 @@ async def unload(ctx, extension):
 # Bot error message
 @bot.event
 async def on_command_error(ctx, error):
-    # The ID of the user you want to message
-    DEVELOPER_ID = 123118024877146113
-    
+
     # Fetch the user object
     user = await bot.fetch_user(DEVELOPER_ID)
     
