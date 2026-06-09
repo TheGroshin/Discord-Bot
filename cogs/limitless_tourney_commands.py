@@ -90,7 +90,7 @@ class LimitlessCommands(commands.Cog):
     # Round 8 pairings command
     @commands.command()
     @commands.has_role(1464816337267200112)
-    async def round7(self, ctx):
+    async def round8(self, ctx):
         channel = self.bot.get_channel(1485730848966709320)
 
         await ctx.message.delete()
@@ -99,7 +99,7 @@ class LimitlessCommands(commands.Cog):
     # Round 9 pairings command
     @commands.command()
     @commands.has_role(1464816337267200112)
-    async def round7(self, ctx):
+    async def round9(self, ctx):
         channel = self.bot.get_channel(1485730848966709320)
 
         await ctx.message.delete()
@@ -108,7 +108,7 @@ class LimitlessCommands(commands.Cog):
     # Round 10 pairings command
     @commands.command()
     @commands.has_role(1464816337267200112)
-    async def round7(self, ctx):
+    async def round10(self, ctx):
         channel = self.bot.get_channel(1485730848966709320)
 
         await ctx.message.delete()
