@@ -18,8 +18,8 @@ class CompetitorRoleButtons(ui.View):
             await interaction.user.add_roles(role)
             await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
 
-    @ui.button(label="Play! Pokemon Competitor", style=discord.ButtonStyle.danger, custom_id="play_pokemon_competitor")
-    async def ptcgl_competitor(self, interaction: discord.Interaction, button: ui.Button):
+    @ui.button(label="Play! Pokemon", style=discord.ButtonStyle.danger, custom_id="play_pokemon_competitor")
+    async def play_pokemon_competitor(self, interaction: discord.Interaction, button: ui.Button):
         role_id = 1514390349135614062  # Replace with actual Role ID
         role = interaction.guild.get_role(role_id)
         
@@ -30,8 +30,8 @@ class CompetitorRoleButtons(ui.View):
             await interaction.user.add_roles(role)
             await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
 
-    @ui.button(label="MTG TCG Competitor", style=discord.ButtonStyle.success, custom_id="mtg_tcg_competitor")
-    async def ptcgl_competitor(self, interaction: discord.Interaction, button: ui.Button):
+    @ui.button(label="MTG TCG", style=discord.ButtonStyle.success, custom_id="mtg_tcg_competitor")
+    async def mtg_tcg_competitor(self, interaction: discord.Interaction, button: ui.Button):
         role_id = 1514493855557488791  # Replace with actual Role ID
         role = interaction.guild.get_role(role_id)
         
@@ -42,8 +42,8 @@ class CompetitorRoleButtons(ui.View):
             await interaction.user.add_roles(role)
             await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
 
-    @ui.button(label="One Piece TCG Competitor", style=discord.ButtonStyle.grey, custom_id="one_piece_tcg_competitor")
-    async def ptcgl_competitor(self, interaction: discord.Interaction, button: ui.Button):
+    @ui.button(label="One Piece TCG", style=discord.ButtonStyle.grey, custom_id="one_piece_tcg_competitor")
+    async def one_piece_tcg_competitor(self, interaction: discord.Interaction, button: ui.Button):
         role_id = 1514494406500024470  # Replace with actual Role ID
         role = interaction.guild.get_role(role_id)
         
@@ -54,8 +54,8 @@ class CompetitorRoleButtons(ui.View):
             await interaction.user.add_roles(role)
             await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
 
-    @ui.button(label="Dragon Ball TCG Competitor", style=discord.ButtonStyle.blurple, custom_id="dragon_ball_tcg_competitor")
-    async def ptcgl_competitor(self, interaction: discord.Interaction, button: ui.Button):
+    @ui.button(label="Dragon Ball TCG", style=discord.ButtonStyle.blurple, custom_id="dragon_ball_tcg_competitor")
+    async def dragon_ball_tcg_competitor(self, interaction: discord.Interaction, button: ui.Button):
         role_id = 1514494780032421930  # Replace with actual Role ID
         role = interaction.guild.get_role(role_id)
         
@@ -66,8 +66,8 @@ class CompetitorRoleButtons(ui.View):
             await interaction.user.add_roles(role)
             await interaction.response.send_message(f"Added to {role.name}", ephemeral=True)
 
-    @ui.button(label="Riftbound TCG Competitor", style=discord.ButtonStyle.danger, custom_id="riftbound_tcg_competitor")
-    async def ptcgl_competitor(self, interaction: discord.Interaction, button: ui.Button):
+    @ui.button(label="Riftbound TCG", style=discord.ButtonStyle.danger, custom_id="riftbound_tcg_competitor")
+    async def riftbound_tcg_competitor(self, interaction: discord.Interaction, button: ui.Button):
         role_id = 1514495121196978309  # Replace with actual Role ID
         role = interaction.guild.get_role(role_id)
         
