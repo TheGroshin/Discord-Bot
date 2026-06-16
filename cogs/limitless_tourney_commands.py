@@ -21,7 +21,7 @@ class LimitlessCommands(commands.Cog):
     async def round_amt(self, ctx, *, message: str = "5"):
         channel = self.bot.get_channel(1465753501282865286)
 
-        await channel.send(f"The tournament today will have {message} rounds.")
+        await channel.send(f"<@&1487133233777869004> The tournament today will have {message} rounds.")
         await ctx.message.delete()
         
     # Round 1 pairings command
