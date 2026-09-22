@@ -47,6 +47,7 @@ async def commands_list(ctx):
     await ctx.send('''Available commands: 
         !send_schedule, !echo, !echo_link "link" "msg to add to clickable area"
         Limitless [!check_role, !round_amt, !round1, !round2, !round3, !round4, !round5, !round6, !round7, !round8, !round9, !round10],
+        Limitless Top Cut [!topcut, !topcut_begin, !topcut_round "number", !topcut_final]
         Preorders [!preorder_mtg "link", !preorder_pokemon "link", !preorder_onepiece "link", !preorder_dragonball "link", !preorder_unionarena "link", !preorder_sports "link", !preorder_riftbound] 
         Role Assignment [!send_competitor_role_msg, !send_collector_role_msg]
         New Drops [!pokemon_drop, !mtg_drop, !onepiece_drop, !dragonball_drop, !unionarena_drop, !sports_drop, !riftbound_drop]
