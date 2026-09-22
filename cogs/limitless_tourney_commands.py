@@ -114,5 +114,42 @@ class LimitlessCommands(commands.Cog):
         await ctx.message.delete()
         await channel.send(f'<@&1487133233777869004> Round 10 pairings are up!')
 
+    # Top cut announcement
+    @commands.command()
+    @commands.has_any_role(1464816337267200112)
+    async def topcut(self, ctx):
+        channel = self.bot.get_channel(1485730848966709320)
+
+        await ctx.message.delete()
+        await channel.send(f'<@&1487133233777869004> Heads up! We will have a top cut this tournament!')
+
+    # Top cut rounds begin
+    @commands.command()
+    @commands.has_any_role(1464816337267200112)
+    async def topcut_begin(self, ctx):
+        channel = self.bot.get_channel(1485730848966709320)
+
+        await ctx.message.delete()
+        await channel.send(f'<@&1487133233777869004> Top cut will begin shortly!')
+
+    # Top cut rounds
+    @commands.command()
+    @commands.has_any_role(1464816337267200112)
+    async def topcut_round(self, ctx, *, message: str = '1'):
+        channel = self.bot.get_channel(1485730848966709320)
+
+        await channel.send(f'<@&1487133233777869004> Top cut Round {message} pairings are up!')
+        await ctx.message.delete()
+
+    # Top cut final round
+    @commands.command()
+    @commands.has_any_role(1464816337267200112)
+    async def topcut_final(self, ctx):
+        channel = self.bot.get_channel(1485730848966709320)
+
+        await ctx.message.delete()
+        await channel.send(f'<@&1487133233777869004> Top cut finals pairing is now up!')
+
+
 async def setup(bot):
     await bot.add_cog(LimitlessCommands(bot))
